@@ -12,6 +12,10 @@ We provide an online demo hosted on HuggingFace Spaces. Due to storage limitatio
 
 For the full dataset (120 videos), please run locally as described below.
 
+## Visualization
+
+![Demo Screenshot](assets/demo.png)
+
 ## Local Setup
 
 ### 1. Clone the repository
