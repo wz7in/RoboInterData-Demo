@@ -461,9 +461,14 @@ def create_app():
         .frame-slider { margin-top: 10px; }
         .play-controls { display: flex; gap: 10px; align-items: center; }
         .control-panel {
-            max-height: 85vh;
-            overflow-y: auto;
+            max-height: 120vh;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
             padding-right: 10px;
+        }
+        .control-panel > * {
+            width: 100% !important;
+            box-sizing: border-box !important;
         }
         .section-header {
             font-weight: 600;
@@ -590,9 +595,10 @@ def create_app():
                     trace_btn = gr.Button("〰️ Trace", elem_classes=["annotation-btn"], size="sm")
 
                 gr.Markdown("#### 🎯 Contact & Affordance")
-                contact_points_btn = gr.Button("⭕ Contact Points", elem_classes=["annotation-btn"], size="sm")
-                affordance_btn = gr.Button("🔲 Affordance Box", elem_classes=["annotation-btn"], size="sm")
-                grasp_pose_btn = gr.Button("🤏 Grasp Pose", elem_classes=["annotation-btn"], size="sm")
+                with gr.Row():
+                    contact_points_btn = gr.Button("⭕ Contact Points", elem_classes=["annotation-btn"], size="sm")
+                    affordance_btn = gr.Button("🔲 Affordance Box", elem_classes=["annotation-btn"], size="sm")
+                    grasp_pose_btn = gr.Button("🤏 Grasp Pose", elem_classes=["annotation-btn"], size="sm")
 
         # ==================== 事件处理 ====================
 
